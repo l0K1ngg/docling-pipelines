@@ -270,9 +270,7 @@ class BoxSourceAdapter(DocumentSourcePort):
                 doc_count += 1
 
         except ImportError as e:
-            raise ImportError(
-                "Box SDK dependencies not installed. Install with: uv pip install 'docling-pipelines[box]'"
-            ) from e
+            raise ImportError("Box SDK dependencies not installed. Install with: uv pip install box-sdk-gen") from e
         except Exception as e:
             failure = e
         # Raised after the except block so the original is not attached as __context__ (see sanitized_cause)
